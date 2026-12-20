@@ -18,8 +18,6 @@ export function toEntry(report) {
   try {
     const payload = JSON.parse(report.payload_json)
 
-    console.log(payload)
-
     const summary = payload.resumenFinanciero
     const fuel = payload.combustibles.totales
     const movements = [
