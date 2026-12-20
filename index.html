@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="/favicon.svg" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leyva Admin</title>
+  <link rel="stylesheet" type="text/css" href="/loader.css" />
+</head>
+
+<body>
+  <div id="app">
+    <div id="loading-bg">
+      <div class="loading-logo">
+        <!-- SVG Logo -->
+        <svg width="300" height="148" viewBox="0 0 2360 850" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="25" y="25" width="800" height="800" rx="190" fill="#4F6BED" />
+          <rect x="215" y="455" width="110" height="200" rx="40" fill="#FFFFFF" />
+          <rect x="370" y="335" width="110" height="320" rx="40" fill="#FFFFFF" />
+          <rect x="525" y="215" width="110" height="440" rx="40" fill="#FFFFFF" fill-opacity="0.85" />
+          <text x="980" y="500" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="265"
+            fill="#4F6BED">
+            <tspan font-weight="700">ERP</tspan>
+            <tspan dx="45" font-weight="400" fill="#8A94A6">Demo</tspan>
+          </text>
+          <text x="990" y="690" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif" font-size="130"
+            font-weight="400" fill="#8A94A6">Prueba técnica</text>
+        </svg>
+      </div>
+
+      <div class=" loading">
+        <div class="effect-1 effects"></div>
+        <div class="effect-2 effects"></div>
+        <div class="effect-3 effects"></div>
+      </div>
+
+      <div class="loading-text">Cargando<span class="dots"></span></div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+  <script>
+    const loaderColor = localStorage.getItem('vuexy-initial-loader-bg') || '#2F3349'
+    const primaryColor = localStorage.getItem('vuexy-initial-loader-color') || '#4C9D2A'
+    console.log('primaryColor', primaryColor)
+    if (loaderColor)
+      document.documentElement.style.setProperty('--initial-loader-bg', loaderColor)
+    if (loaderColor)
+      document.documentElement.style.setProperty('--initial-loader-bg', loaderColor)
+
+    if (primaryColor)
+      document.documentElement.style.setProperty('--initial-loader-color', primaryColor)
+  </script>
+</body>
+
+</html>
