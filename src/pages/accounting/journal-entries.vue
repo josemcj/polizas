@@ -1,8 +1,7 @@
 <script setup>
 definePage({
   meta: {
-    action: 'read',
-    subject: 'AclDemo',
+    public: true,
   },
 })
 </script>
