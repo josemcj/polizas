@@ -22,6 +22,7 @@ declare module 'vue-router/auto-routes' {
     'access-control': RouteRecordInfo<'access-control', '/access-control', Record<never, never>, Record<never, never>>,
     'accounting-create': RouteRecordInfo<'accounting-create', '/accounting/create', Record<never, never>, Record<never, never>>,
     'accounting-journal-entries': RouteRecordInfo<'accounting-journal-entries', '/accounting/journal-entries', Record<never, never>, Record<never, never>>,
+    'accounting-journal-entry-id': RouteRecordInfo<'accounting-journal-entry-id', '/accounting/journal-entry/:id', { id: ParamValue<true> }, { id: ParamValue<false> }>,
     'apps-academy-course-details': RouteRecordInfo<'apps-academy-course-details', '/apps/academy/course-details', Record<never, never>, Record<never, never>>,
     'apps-academy-dashboard': RouteRecordInfo<'apps-academy-dashboard', '/apps/academy/dashboard', Record<never, never>, Record<never, never>>,
     'apps-academy-my-course': RouteRecordInfo<'apps-academy-my-course', '/apps/academy/my-course', Record<never, never>, Record<never, never>>,

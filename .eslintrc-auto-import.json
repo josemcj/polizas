@@ -366,6 +366,7 @@
     "handleHttpError": true,
     "entryCsv": true,
     "toEntry": true,
-    "formatCurrency": true
+    "formatCurrency": true,
+    "useJournalEntries": true
   }
 }

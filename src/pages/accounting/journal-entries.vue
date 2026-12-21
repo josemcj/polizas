@@ -1,13 +1,11 @@
 <script setup>
-import initial from '@/data/initialData.json'
-import { entryCsv, formatCurrency, toEntry } from '@/utils/journalEntries'
+import { useJournalEntries } from '@/composables/useJournalEntries'
+import { formatCurrency } from '@/utils/journalEntries'
 
 definePage({ meta: { public: true } })
 
-const entries = ref(initial.webhook_sales_report.map(toEntry))
+const { entries, download, downloaded } = useJournalEntries()
 const search = ref('')
-const selected = ref(null)
-const downloaded = ref(false)
 
 const filtered = computed(() => {
   const query = (search.value ?? "").trim().toLowerCase()
@@ -16,16 +14,6 @@ const filtered = computed(() => {
     .some(value => String(value ?? '').toLowerCase().includes(query)))
 })
 
-function download(row) {
-  const file = new Blob(['\uFEFF', entryCsv(row)], { type: 'text/csv;charset=utf-8' })
-  const link = document.createElement('a')
-
-  link.href = URL.createObjectURL(file)
-  link.download = `poliza-${row.station_number}-${row.date_report}.csv`
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(link.href), 1000)
-  downloaded.value = true
-}
 </script>
 
 <template>
@@ -79,7 +67,7 @@ function download(row) {
           <td data-label="Actualización">{{ row.updated }}</td>
           <td data-label="Acciones">
             <div class="d-flex">
-              <VBtn variant="text" :disabled="!!row.error" :aria-label="'Ver póliza ' + row.id" @click="selected = row">
+              <VBtn variant="text" :disabled="!!row.error" :aria-label="'Ver póliza ' + row.id" :to="row.error ? undefined : { name: 'accounting-journal-entry-id', params: { id: row.id } }">
                 Ver
               </VBtn>
               <VBtn icon="tabler-download" variant="text" title="Descargar CSV" :aria-label="'Descargar póliza ' + row.id" :disabled="!!row.error" @click="download(row)" />
@@ -93,34 +81,6 @@ function download(row) {
     </VCardText>
   </VCard>
 
-  <VDialog :model-value="!!selected" max-width="680" @update:model-value="selected = null">
-    <VCard v-if="selected">
-      <VCardText>
-        <h2 class="text-h5">Póliza #{{ selected.id }} · {{ selected.payload.estacion }}</h2>
-        <p>{{ selected.payload.empresa }} · {{ selected.date }}</p>
-        <VAlert :type="selected.difference ? 'warning' : 'success'" variant="tonal">
-          {{ selected.difference ? 'No cuadra. Diferencia del corte ' + formatCurrency(selected.difference) : 'Póliza cuadrada' }}
-        </VAlert>
-        <VTable>
-          <thead><tr><th>Cuenta</th><th>Cargo (MXN)</th><th>Abono (MXN)</th></tr></thead>
-          <tbody>
-            <tr v-for="movement in selected.movements" :key="movement.account">
-              <td>{{ movement.account }}</td>
-              <td>{{ formatCurrency(movement.debit) }}</td>
-              <td>{{ formatCurrency(movement.credit) }}</td>
-            </tr>
-            <tr class="font-weight-bold">
-              <td>Total</td><td>{{ formatCurrency(selected.cargo) }}</td><td>{{ formatCurrency(selected.abono) }}</td>
-            </tr>
-          </tbody>
-        </VTable>
-      </VCardText>
-      <VCardActions>
-        <VBtn @click="selected = null">Cerrar</VBtn>
-        <VBtn @click="download(selected)">Descargar CSV</VBtn>
-      </VCardActions>
-    </VCard>
-  </VDialog>
   <VSnackbar v-model="downloaded">Descarga de póliza iniciada.</VSnackbar>
 </template>
 
