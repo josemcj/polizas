@@ -7,12 +7,7 @@ export default [
         title: 'Polizas',
         public: true,
         to: 'accounting-journal-entries',
-      },
-      {
-        title: 'Agregar Poliza',
-        public: true,
-        to: 'accounting-create',
-      },
+      }
     ],
   },
 ]
