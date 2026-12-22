@@ -44,23 +44,26 @@ const filtered = computed(() => {
 
 <template>
   <VCard>
-    <VCardText class="d-flex flex-wrap align-center justify-space-between gap-4">
-      <h1 class="text-h4">
-        Pólizas contables
-      </h1>
-      <VBtn
-        prepend-icon="tabler-plus"
-        replace
-        @click="openImport"
-      >
-        Agregar póliza
-      </VBtn>
+    <VCardText class="entries-header">
+      <div class="entries-heading">
+        <h1 class="text-h4">
+          Pólizas contables
+        </h1>
+        <VBtn
+          class="add-entry"
+          aria-label="Agregar póliza"
+          @click="openImport"
+        >
+          <VIcon icon="tabler-plus" />
+          <span class="add-label ms-2">Agregar póliza</span>
+        </VBtn>
+      </div>
 
       <VTextField
         v-model="search"
         label="Buscar por ID o estación"
         prepend-inner-icon="tabler-search"
-        style="max-inline-size: 340px;"
+        class="entries-search"
         clearable
         hide-details
         @click:clear="search = ''"
@@ -202,6 +205,49 @@ const filtered = computed(() => {
 </template>
 
 <style scoped>
+.entries-header,
+.entries-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.entries-header .entries-search {
+  flex: 0 1 340px;
+  margin-inline-start: auto;
+  min-inline-size: 0;
+}
+
+.entries-heading {
+  flex-shrink: 0;
+}
+
+@media (width < 768px) {
+  .entries-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .entries-heading {
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .entries-heading .add-entry {
+    padding: 0;
+    min-inline-size: 40px;
+  }
+
+  .add-label {
+    display: none;
+  }
+
+  .entries-header .entries-search {
+    flex: none;
+    margin-inline-start: 0;
+  }
+}
+
 @media (max-width: 960px) {
   .entries thead {
     display: none;
