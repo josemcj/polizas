@@ -7,6 +7,16 @@ definePage({ meta: { public: true } })
 
 const { entries, download, downloaded } = useJournalEntries()
 
+const tableColumns = [
+  'ID',
+  'Estación',
+  'Reporte',
+  'Estatus',
+  'Intentos',
+  'Creación',
+  'Actualización',
+  'Acciones',
+]
 const search = ref("")
 const confirmation = ref("")
 const modalImport = ref(false)
@@ -74,16 +84,7 @@ const filtered = computed(() => {
       <thead>
         <tr>
           <th
-            v-for="label in [
-              'ID',
-              'Estación',
-              'Reporte',
-              'Estatus',
-              'Intentos',
-              'Creación',
-              'Actualización',
-              'Acciones',
-            ]"
+            v-for="label in tableColumns"
             :key="label"
             scope="col"
           >
