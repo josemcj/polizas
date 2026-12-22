@@ -1,6 +1,6 @@
 <script setup>
+import { useJournalImport } from '@/composables/journalEntries/useJournalImport';
 import { formatCurrency } from '@/utils/journalEntries';
-import { validateJournalImport } from '@/utils/validateJournalImport';
 
 const props = defineProps({
   entries: { type: Array, required: true }
@@ -8,52 +8,21 @@ const props = defineProps({
 
 const emit = defineEmits(['confirm', 'close'])
 
-const text = ref('')
-const errors = ref([])
-const preview = ref([])
-const reading = ref(false)
 const result = ref(null)
+const {
+  text,
+  errors,
+  preview,
+  reading,
+  loadFile,
+  review,
+  resetReview
+} = useJournalImport(() => props.entries)
 
-function resetReview() {
-  errors.value = []
-  preview.value = []
-}
-
-async function loadFile(value) {
-  const file = Array.isArray(value) ? value[0] : value
-
-  resetReview()
-
-  if (!file) return
-
-  if (!/\.json$/i.test(file.name)) {
-    errors.value = ['Selecciona un archivo con extensión .json.']
-    return
-  }
-
-  reading.value = true
-  try {
-    text.value = await file.text()
-  }
-  catch {
-    errors.value = ['No se pudo leer el archivo. Puedes pegar el JSON directamente.']
-    return
-  }
-  finally {
-    reading.value = false
-  }
-
-  review()
-}
-
-async function review() {
-  const validation = validateJournalImport(text.value, props.entries)
-
-  errors.value = validation.errors
-  preview.value = validation.preview
-  await nextTick()
-  result.value?.focus()
-}
+watch([errors, preview], () => {
+  if (errors.value.length || preview.value.length)
+    result.value?.focus()
+}, { flush: 'post' })
 </script>
 
 <template>
@@ -100,7 +69,6 @@ async function review() {
               :spellcheck="false"
               rows="9"
               hide-details
-              @update:model-value="resetReview"
             />
           </template>
           <template v-else>

@@ -1,4 +1,5 @@
-import { toEntry } from './journalEntries.js'
+import { toEntry } from '@/utils/journalEntries'
+import { ref, toValue, watch } from 'vue'
 
 const isText = value => typeof value === 'string' && value.trim().length > 0
 const isObject = value => value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -30,9 +31,9 @@ function validatePayload(payload, report, errors) {
 
   function checkTotals(section, path, keys, detail = 'detalle', nested = false) {
     const rows = section?.[detail]
+
     if (!Array.isArray(rows)) {
       errors.push(`${path}.${detail} debe ser una lista.`)
-
       return []
     }
 
@@ -112,6 +113,7 @@ function validateReport(row, ids, stations) {
 
   if (!isText(row.station_number)) errors.push('Falta station_number o no es texto.')
   if (!validDate(row.date_report)) errors.push('date_report debe ser una fecha válida (AAAA-MM-DD).')
+
   if (isText(row.station_number) && validDate(row.date_report)) {
     const key = stationKey(row)
     if (stations.has(key)) errors.push(`Ya existe un reporte de ${row.station_number} para ${row.date_report}.`)
@@ -121,37 +123,42 @@ function validateReport(row, ids, stations) {
   if (row.process_status !== 'PROCESSED') errors.push('process_status debe ser PROCESSED.')
   if (!Number.isInteger(row.attempts) || row.attempts < 0) errors.push('attempts debe ser un entero no negativo.')
   if (row.message_error !== null) errors.push('message_error debe ser null para un reporte procesado.')
+
   for (const field of ['created_at', 'updated_at']) {
     if (!validDate(row[field], true)) errors.push(`${field} requiere una fecha y hora válidas.`)
   }
 
-  if (!isText(row.payload_json)) errors.push('payload_json debe ser texto JSON.')
+  if (!isText(row.payload_json)) {
+    errors.push('payload_json debe ser texto JSON.')
+  }
   else {
     let payload
+
     try {
       payload = JSON.parse(row.payload_json)
     }
     catch {
       errors.push('payload_json contiene JSON incompleto o inválido.')
-
       return errors
     }
+
     validatePayload(payload, row, errors)
   }
 
   return errors
 }
 
-export function validateJournalImport(text, existing) {
+function validateJournalImport(text, existing) {
   const errors = []
   let data
+
   if (!text.trim()) return { errors: ['Pega un JSON o selecciona un archivo.'], preview: [] }
+
   try {
     data = JSON.parse(text)
   }
   catch (error) {
     const line = error.message.match(/line (\d+)/)?.[1]
-
     return { errors: [line ? `JSON inválido en la línea ${line}.` : 'El texto no contiene JSON válido.'], preview: [] }
   }
 
@@ -165,9 +172,60 @@ export function validateJournalImport(text, existing) {
   reports.forEach((row, index) => {
     const label = Number.isSafeInteger(row?.id) ? `Registro ${index + 1} (ID ${row.id})` : `Registro ${index + 1}`
 
-    for (const error of validateReport(row, ids, stations))
+    for (const error of validateReport(row, ids, stations)) {
       errors.push(`${label} · ${error}`)
+    }
   })
 
   return { errors, preview: errors.length ? [] : reports.map(toEntry) }
+}
+
+export function useJournalImport(existingEntries) {
+  const text = ref('')
+  const errors = ref([])
+  const preview = ref([])
+  const reading = ref(false)
+
+  watch(text, resetReview, { flush: 'sync' })
+
+  function resetReview() {
+    errors.value = []
+    preview.value = []
+  }
+
+  async function loadFile(value) {
+    const file = Array.isArray(value) ? value[0] : value
+
+    resetReview()
+
+    if (!file) return
+
+    if (!/\.json$/i.test(file.name)) {
+      errors.value = ['Selecciona un archivo con extensión .json.']
+      return
+    }
+
+    reading.value = true
+    try {
+      text.value = await file.text()
+    }
+    catch {
+      errors.value = ['No se pudo leer el archivo. Puedes pegar el JSON directamente.']
+      return
+    }
+    finally {
+      reading.value = false
+    }
+
+    review()
+  }
+
+  function review() {
+    const validation = validateJournalImport(text.value, toValue(existingEntries))
+
+    errors.value = validation.errors
+    preview.value = validation.preview
+  }
+
+  return { text, errors, preview, reading, loadFile, review, resetReview }
 }
