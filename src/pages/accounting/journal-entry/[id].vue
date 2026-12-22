@@ -1,5 +1,5 @@
 <script setup>
-import { useJournalEntries } from '@/composables/useJournalEntries'
+import { useJournalEntries } from '@/composables/journalEntries/useJournalEntries'
 import { formatCurrency } from '@/utils/journalEntries'
 import JournalEntrySupport from '@/views/accounting/JournalEntrySupport.vue'
 

@@ -1,7 +1,7 @@
 <script setup>
-import JournalImportDialog from '@/views/accounting/JournalImportDialog.vue'
-import { useJournalEntries } from '@/composables/useJournalEntries'
+import { useJournalEntries } from '@/composables/journalEntries/useJournalEntries'
 import { formatCurrency } from '@/utils/journalEntries'
+import JournalImportDialog from '@/views/accounting/JournalImportDialog.vue'
 
 definePage({ meta: { public: true } })
 
