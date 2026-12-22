@@ -4,7 +4,7 @@ export default [
     icon: { icon: 'tabler-businessplan' },
     children: [
       {
-        title: 'Polizas',
+        title: 'Pólizas',
         public: true,
         to: 'accounting-journal-entries',
       }
