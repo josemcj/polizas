@@ -367,6 +367,7 @@
     "entryCsv": true,
     "toEntry": true,
     "formatCurrency": true,
-    "useJournalEntries": true
+    "useJournalEntries": true,
+    "validateJournalImport": true
   }
 }

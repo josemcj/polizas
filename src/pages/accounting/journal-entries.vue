@@ -1,4 +1,5 @@
 <script setup>
+import JournalImportDialog from '@/views/accounting/JournalImportDialog.vue'
 import { useJournalEntries } from '@/composables/useJournalEntries'
 import { formatCurrency } from '@/utils/journalEntries'
 
@@ -6,6 +7,21 @@ definePage({ meta: { public: true } })
 
 const { entries, download, downloaded } = useJournalEntries()
 const search = ref('')
+const route = useRoute()
+const router = useRouter()
+const importing = computed(() => route.query.agregar === '1')
+const confirmation = ref('')
+
+function closeImport() {
+  router.replace({ query: { ...route.query, agregar: undefined } })
+}
+
+function addEntries(rows) {
+  entries.value.unshift(...rows)
+  search.value = ''
+  confirmation.value = rows.length === 1 ? 'Póliza agregada correctamente.' : `Se agregaron ${rows.length} pólizas.`
+  closeImport()
+}
 
 const filtered = computed(() => {
   const query = (search.value ?? "").trim().toLowerCase()
@@ -30,6 +46,9 @@ const filtered = computed(() => {
         hide-details
         @click:clear="search = ''"
       />
+      <VBtn prepend-icon="tabler-plus" :to="{ query: { ...route.query, agregar: '1' } }" replace>
+        Agregar póliza
+      </VBtn>
     </VCardText>
 
     <VTable class="entries">
@@ -81,6 +100,15 @@ const filtered = computed(() => {
     </VCardText>
   </VCard>
 
+  <JournalImportDialog
+    v-if="importing"
+    :entries="entries"
+    @close="closeImport"
+    @confirm="addEntries"
+  />
+  <VSnackbar :model-value="!!confirmation" color="success" @update:model-value="confirmation = ''">
+    {{ confirmation }}
+  </VSnackbar>
   <VSnackbar v-model="downloaded">Descarga de póliza iniciada.</VSnackbar>
 </template>
 

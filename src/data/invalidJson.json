@@ -1,0 +1,113 @@
+{
+    "webhook_sales_report": [
+        {
+            "id": 1,
+            "station_number": "E16001",
+            "date_report": "2026-11-01",
+            "process_status": "PROCESSED",
+            "attempts": 1,
+            "message_error": null,
+            "payload_json": "{\"fecha\": \"2026-11-01\", \"vales\": {\"detalle\":[], \"totales\": {\"importe\": 0.0}}, \"ajustes\": {\"jarreosPor\": 0.0,\"consignacionPor\": 0.0}, \"balance\": {\"egresos\": 467501.02,\"ingresos\": 467501.02, \"diferencia\": 0.0}, \"credito\": {\"totales\":{\"iva\": 0.0, \"ieps\": 0.0, \"total\": 0.0, \"cantidad\": 0.0},\"clientes\": []}, \"empresa\": \"GASOLINERA DEMO E16001 SA DE CV\",\"periodo\": {\"fechaFin\": \"2026-11-02T06:00:00\", \"fechaInicio\": \"2026-11-01T02:00:00\"}, \"estacion\": \"DEMO\", \"productos\": {\"detalle\": [],\"totales\": {\"total\": 0.0, \"unidades\": 0}}, \"combustibles\":{\"detalle\": [{\"iva\": 62859.72, \"ieps\": 11768.08, \"total\": 467501.02,\"jarreo\": 0.0, \"litros\": 19902.05, \"precio\": 23.49, \"producto\":\"COMBUSTIBLE MAGNA\", \"subtotal\": 392873.22, \"tipopago\": \"CONTADO\",\"consignacion\": 0.0}], \"totales\": {\"iva\": 62859.72, \"ieps\": 11768.08,\"total\": 467501.02, \"jarreo\": 0.0, \"litros\": 19902.05, \"subtotal\":392873.22, \"consignacion\": 0.0}}, \"tipoDocumento\": \"CORTE_GENERAL\",\"codigoEstacion\": \"0190\", \"numeroEstacion\": \"E16001\",\"fechaGeneracion\": \"2026-11-26T13:10:00\", \"resumenFinanciero\":{\"vales\": 0.0, \"gastos\": 0.0, \"ventas\": 467501.02, \"credito\": 0.0,\"tarjetas\": 200000.0, \"depositos\": 267501.02, \"servicios\": 0.0,\"valesPropios\": 0.0}}",
+            "created_at": "2026-11-30 12:30:00",
+            "updated_at": "2026-11-30 12:30:02"
+        },
+        {
+            "id": 6,
+            "date_report": "2026-11-01",
+            "process_status": "PROCESSED",
+            "attempts": 1,
+            "message_error": null,
+            "payload_json": "{\"fecha\": \"2026-11-01\", \"vales\": {\"detalle\":[], \"totales\": {\"importe\": 0.0}}, \"ajustes\": {\"jarreosPor\": 0.0,\"consignacionPor\": 0.0}, \"balance\": {\"egresos\": 467501.02,\"ingresos\": 467501.02, \"diferencia\": 0.0}, \"credito\": {\"totales\":{\"iva\": 0.0, \"ieps\": 0.0, \"total\": 0.0, \"cantidad\": 0.0},\"clientes\": []}, \"empresa\": \"GASOLINERA DEMO E16002 SA DE CV\",\"periodo\": {\"fechaFin\": \"2026-11-02T06:00:00\", \"fechaInicio\": \"2026-11-01T02:00:00\"}, \"estacion\": \"DEMO\", \"productos\": {\"detalle\": [],\"totales\": {\"total\": 0.0, \"unidades\": 0}}, \"combustibles\":{\"detalle\": [{\"iva\": 62859.72, \"ieps\": 11768.08, \"total\": 467501.02,\"jarreo\": 0.0, \"litros\": 19902.05, \"precio\": 23.49, \"producto\":\"COMBUSTIBLE MAGNA\", \"subtotal\": 392873.22, \"tipopago\": \"CONTADO\",\"consignacion\": 0.0}], \"totales\": {\"iva\": 62859.72, \"ieps\": 11768.08,\"total\": 467501.02, \"jarreo\": 0.0, \"litros\": 19902.05, \"subtotal\":392873.22, \"consignacion\": 0.0}}, \"tipoDocumento\": \"CORTE_GENERAL\",\"codigoEstacion\": \"0190\", \"numeroEstacion\": \"E16002\",\"fechaGeneracion\": \"2026-11-26T13:10:00\", \"resumenFinanciero\":{\"vales\": 0.0, \"gastos\": 0.0, \"ventas\": 467501.02, \"credito\": 0.0,\"tarjetas\": 200000.0, \"depositos\": 267501.02, \"servicios\": 0.0,\"valesPropios\": 0.0}}",
+            "created_at": "2026-11-30 12:30:00",
+            "updated_at": "2026-11-30 12:30:02"
+        },
+        {
+            "id": 7,
+            "station_number": "E16003",
+            "date_report": "2026-11-31",
+            "process_status": "PROCESSED",
+            "attempts": 1,
+            "message_error": null,
+            "payload_json": "{\"fecha\": \"2026-11-01\", \"vales\": {\"detalle\":[], \"totales\": {\"importe\": 0.0}}, \"ajustes\": {\"jarreosPor\": 0.0,\"consignacionPor\": 0.0}, \"balance\": {\"egresos\": 467501.02,\"ingresos\": 467501.02, \"diferencia\": 0.0}, \"credito\": {\"totales\":{\"iva\": 0.0, \"ieps\": 0.0, \"total\": 0.0, \"cantidad\": 0.0},\"clientes\": []}, \"empresa\": \"GASOLINERA DEMO E16003 SA DE CV\",\"periodo\": {\"fechaFin\": \"2026-11-02T06:00:00\", \"fechaInicio\": \"2026-11-01T02:00:00\"}, \"estacion\": \"DEMO\", \"productos\": {\"detalle\": [],\"totales\": {\"total\": 0.0, \"unidades\": 0}}, \"combustibles\":{\"detalle\": [{\"iva\": 62859.72, \"ieps\": 11768.08, \"total\": 467501.02,\"jarreo\": 0.0, \"litros\": 19902.05, \"precio\": 23.49, \"producto\":\"COMBUSTIBLE MAGNA\", \"subtotal\": 392873.22, \"tipopago\": \"CONTADO\",\"consignacion\": 0.0}], \"totales\": {\"iva\": 62859.72, \"ieps\": 11768.08,\"total\": 467501.02, \"jarreo\": 0.0, \"litros\": 19902.05, \"subtotal\":392873.22, \"consignacion\": 0.0}}, \"tipoDocumento\": \"CORTE_GENERAL\",\"codigoEstacion\": \"0190\", \"numeroEstacion\": \"E16003\",\"fechaGeneracion\": \"2026-11-26T13:10:00\", \"resumenFinanciero\":{\"vales\": 0.0, \"gastos\": 0.0, \"ventas\": 467501.02, \"credito\": 0.0,\"tarjetas\": 200000.0, \"depositos\": 267501.02, \"servicios\": 0.0,\"valesPropios\": 0.0}}",
+            "created_at": "2026-11-30 12:30:00",
+            "updated_at": "2026-11-30 12:30:02"
+        },
+        {
+            "id": 8,
+            "station_number": "E16004",
+            "date_report": "2026-11-01",
+            "process_status": "DONE",
+            "attempts": 1,
+            "message_error": null,
+            "payload_json": "{\"fecha\": \"2026-11-01\", \"vales\": {\"detalle\":[], \"totales\": {\"importe\": 0.0}}, \"ajustes\": {\"jarreosPor\": 0.0,\"consignacionPor\": 0.0}, \"balance\": {\"egresos\": 467501.02,\"ingresos\": 467501.02, \"diferencia\": 0.0}, \"credito\": {\"totales\":{\"iva\": 0.0, \"ieps\": 0.0, \"total\": 0.0, \"cantidad\": 0.0},\"clientes\": []}, \"empresa\": \"GASOLINERA DEMO E16004 SA DE CV\",\"periodo\": {\"fechaFin\": \"2026-11-02T06:00:00\", \"fechaInicio\": \"2026-11-01T02:00:00\"}, \"estacion\": \"DEMO\", \"productos\": {\"detalle\": [],\"totales\": {\"total\": 0.0, \"unidades\": 0}}, \"combustibles\":{\"detalle\": [{\"iva\": 62859.72, \"ieps\": 11768.08, \"total\": 467501.02,\"jarreo\": 0.0, \"litros\": 19902.05, \"precio\": 23.49, \"producto\":\"COMBUSTIBLE MAGNA\", \"subtotal\": 392873.22, \"tipopago\": \"CONTADO\",\"consignacion\": 0.0}], \"totales\": {\"iva\": 62859.72, \"ieps\": 11768.08,\"total\": 467501.02, \"jarreo\": 0.0, \"litros\": 19902.05, \"subtotal\":392873.22, \"consignacion\": 0.0}}, \"tipoDocumento\": \"CORTE_GENERAL\",\"codigoEstacion\": \"0190\", \"numeroEstacion\": \"E16004\",\"fechaGeneracion\": \"2026-11-26T13:10:00\", \"resumenFinanciero\":{\"vales\": 0.0, \"gastos\": 0.0, \"ventas\": 467501.02, \"credito\": 0.0,\"tarjetas\": 200000.0, \"depositos\": 267501.02, \"servicios\": 0.0,\"valesPropios\": 0.0}}",
+            "created_at": "2026-11-30 12:30:00",
+            "updated_at": "2026-11-30 12:30:02"
+        },
+        {
+            "id": 9,
+            "station_number": "E16005",
+            "date_report": "2026-11-01",
+            "process_status": "PROCESSED",
+            "attempts": "-2",
+            "message_error": null,
+            "payload_json": "{\"fecha\": \"2026-11-01\", \"vales\": {\"detalle\":[], \"totales\": {\"importe\": 0.0}}, \"ajustes\": {\"jarreosPor\": 0.0,\"consignacionPor\": 0.0}, \"balance\": {\"egresos\": 467501.02,\"ingresos\": 467501.02, \"diferencia\": 0.0}, \"credito\": {\"totales\":{\"iva\": 0.0, \"ieps\": 0.0, \"total\": 0.0, \"cantidad\": 0.0},\"clientes\": []}, \"empresa\": \"GASOLINERA DEMO E16005 SA DE CV\",\"periodo\": {\"fechaFin\": \"2026-11-02T06:00:00\", \"fechaInicio\": \"2026-11-01T02:00:00\"}, \"estacion\": \"DEMO\", \"productos\": {\"detalle\": [],\"totales\": {\"total\": 0.0, \"unidades\": 0}}, \"combustibles\":{\"detalle\": [{\"iva\": 62859.72, \"ieps\": 11768.08, \"total\": 467501.02,\"jarreo\": 0.0, \"litros\": 19902.05, \"precio\": 23.49, \"producto\":\"COMBUSTIBLE MAGNA\", \"subtotal\": 392873.22, \"tipopago\": \"CONTADO\",\"consignacion\": 0.0}], \"totales\": {\"iva\": 62859.72, \"ieps\": 11768.08,\"total\": 467501.02, \"jarreo\": 0.0, \"litros\": 19902.05, \"subtotal\":392873.22, \"consignacion\": 0.0}}, \"tipoDocumento\": \"CORTE_GENERAL\",\"codigoEstacion\": \"0190\", \"numeroEstacion\": \"E16005\",\"fechaGeneracion\": \"2026-11-26T13:10:00\", \"resumenFinanciero\":{\"vales\": 0.0, \"gastos\": 0.0, \"ventas\": 467501.02, \"credito\": 0.0,\"tarjetas\": 200000.0, \"depositos\": 267501.02, \"servicios\": 0.0,\"valesPropios\": 0.0}}",
+            "created_at": "2026-11-30 12:30:00",
+            "updated_at": "2026-11-30 12:30:02"
+        },
+        {
+            "id": 10,
+            "station_number": "E16006",
+            "date_report": "2026-11-01",
+            "process_status": "PROCESSED",
+            "attempts": 1,
+            "message_error": null,
+            "payload_json": "{\"fecha\": \"2026-11-01\", \"vales\": {\"detalle\":[], \"totales\": {\"importe\": 0.0}}, \"ajustes\": {\"jarreosPor\": 0.0,\"consignac",
+            "created_at": "2026-11-30 12:30:00",
+            "updated_at": "2026-11-30 12:30:02"
+        },
+        {
+            "id": 11,
+            "station_number": "E16007",
+            "date_report": "2026-11-01",
+            "process_status": "PROCESSED",
+            "attempts": 1,
+            "message_error": null,
+            "payload_json": "{\"fecha\": \"2026-11-01\", \"vales\": {\"detalle\":[], \"totales\": {\"importe\": 0.0}}, \"ajustes\": {\"jarreosPor\": 0.0,\"consignacionPor\": 0.0}, \"balance\": {\"egresos\": 467501.02,\"ingresos\": 467501.02, \"diferencia\": 0.0}, \"credito\": {\"totales\":{\"iva\": 0.0, \"ieps\": 0.0, \"total\": 0.0, \"cantidad\": 0.0},\"clientes\": []}, \"empresa\": \"GASOLINERA DEMO E16007 SA DE CV\",\"periodo\": {\"fechaFin\": \"2026-11-02T06:00:00\", \"fechaInicio\": \"2026-11-01T02:00:00\"}, \"estacion\": \"DEMO\", \"productos\": {\"detalle\": [],\"totales\": {\"total\": 0.0, \"unidades\": 0}}, \"tipoDocumento\":\"CORTE_GENERAL\", \"codigoEstacion\": \"0190\", \"numeroEstacion\":\"E16007\", \"fechaGeneracion\": \"2026-11-26T13:10:00\",\"resumenFinanciero\": {\"vales\": 0.0, \"gastos\": 0.0, \"ventas\":467501.02, \"credito\": 0.0, \"tarjetas\": 200000.0, \"depositos\":267501.02, \"servicios\": 0.0, \"valesPropios\": 0.0}}",
+            "created_at": "2026-11-30 12:30:00",
+            "updated_at": "2026-11-30 12:30:02"
+        },
+        {
+            "id": 12,
+            "station_number": "E16008",
+            "date_report": "2026-11-01",
+            "process_status": "PROCESSED",
+            "attempts": 1,
+            "message_error": null,
+            "payload_json": "{\"fecha\": \"2026-11-01\", \"vales\": {\"detalle\":[], \"totales\": {\"importe\": 0.0}}, \"ajustes\": {\"jarreosPor\": 0.0,\"consignacionPor\": 0.0}, \"balance\": {\"egresos\": 467501.02,\"ingresos\": 467501.02, \"diferencia\": 0.0}, \"credito\": {\"totales\":{\"iva\": 0.0, \"ieps\": 0.0, \"total\": 0.0, \"cantidad\": 0.0},\"clientes\": []}, \"empresa\": \"GASOLINERA DEMO E16008 SA DE CV\",\"periodo\": {\"fechaFin\": \"2026-11-02T06:00:00\", \"fechaInicio\": \"2026-11-01T02:00:00\"}, \"estacion\": \"DEMO\", \"productos\": {\"detalle\": [],\"totales\": {\"total\": 0.0, \"unidades\": 0}}, \"combustibles\":{\"detalle\": [{\"iva\": 62859.72, \"ieps\": 11768.08, \"total\": 467501.02,\"jarreo\": 0.0, \"litros\": 19902.05, \"precio\": 23.49, \"producto\":\"COMBUSTIBLE MAGNA\", \"subtotal\": 392873.22, \"tipopago\": \"CONTADO\",\"consignacion\": 0.0}], \"totales\": {\"iva\": 62859.72, \"ieps\": 11768.08,\"total\": 477501.02, \"jarreo\": 0.0, \"litros\": 19902.05, \"subtotal\":392873.22, \"consignacion\": 0.0}}, \"tipoDocumento\": \"CORTE_GENERAL\",\"codigoEstacion\": \"0190\", \"numeroEstacion\": \"E16008\",\"fechaGeneracion\": \"2026-11-26T13:10:00\", \"resumenFinanciero\":{\"vales\": 0.0, \"gastos\": 0.0, \"ventas\": 467501.02, \"credito\": 0.0,\"tarjetas\": 200000.0, \"depositos\": 267501.02, \"servicios\": 0.0,\"valesPropios\": 0.0}}",
+            "created_at": "2026-11-30 12:30:00",
+            "updated_at": "2026-11-30 12:30:02"
+        },
+        {
+            "id": 13,
+            "station_number": "E15355",
+            "date_report": "2026-11-01",
+            "process_status": "PROCESSED",
+            "attempts": 1,
+            "message_error": null,
+            "payload_json": "{\"fecha\": \"2026-11-01\", \"vales\": {\"detalle\":[], \"totales\": {\"importe\": 0.0}}, \"ajustes\": {\"jarreosPor\": 0.0,\"consignacionPor\": 0.0}, \"balance\": {\"egresos\": 467501.02,\"ingresos\": 467501.02, \"diferencia\": 0.0}, \"credito\": {\"totales\":{\"iva\": 0.0, \"ieps\": 0.0, \"total\": 0.0, \"cantidad\": 0.0},\"clientes\": []}, \"empresa\": \"GASOLINERA DEMO E15355 SA DE CV\",\"periodo\": {\"fechaFin\": \"2026-11-02T06:00:00\", \"fechaInicio\": \"2026-11-01T02:00:00\"}, \"estacion\": \"DEMO\", \"productos\": {\"detalle\": [],\"totales\": {\"total\": 0.0, \"unidades\": 0}}, \"combustibles\":{\"detalle\": [{\"iva\": 62859.72, \"ieps\": 11768.08, \"total\": 467501.02,\"jarreo\": 0.0, \"litros\": 19902.05, \"precio\": 23.49, \"producto\":\"COMBUSTIBLE MAGNA\", \"subtotal\": 392873.22, \"tipopago\": \"CONTADO\",\"consignacion\": 0.0}], \"totales\": {\"iva\": 62859.72, \"ieps\": 11768.08,\"total\": 467501.02, \"jarreo\": 0.0, \"litros\": 19902.05, \"subtotal\":392873.22, \"consignacion\": 0.0}}, \"tipoDocumento\": \"CORTE_GENERAL\",\"codigoEstacion\": \"0190\", \"numeroEstacion\": \"E15355\",\"fechaGeneracion\": \"2026-11-26T13:10:00\", \"resumenFinanciero\":{\"vales\": 0.0, \"gastos\": 0.0, \"ventas\": 467501.02, \"credito\": 0.0,\"tarjetas\": 200000.0, \"depositos\": 267501.02, \"servicios\": 0.0,\"valesPropios\": 0.0}}",
+            "created_at": "2026-11-30 12:30:00",
+            "updated_at": "2026-11-30 12:30:02"
+        },
+        {
+            "id": 14,
+            "station_number": "E16010",
+            "date_report": "2026-11-01",
+            "process_status": "PROCESSED",
+            "attempts": 1,
+            "message_error": null,
+            "payload_json": "{\"fecha\": \"2026-11-01\", \"vales\": {\"detalle\":[], \"totales\": {\"importe\": 0.0}}, \"ajustes\": {\"jarreosPor\": 0.0,\"consignacionPor\": 0.0}, \"balance\": {\"egresos\": 467501.02,\"ingresos\": 467501.02, \"diferencia\": 0.0}, \"credito\": {\"totales\":{\"iva\": 0.0, \"ieps\": 0.0, \"total\": 0.0, \"cantidad\": 0.0},\"clientes\": []}, \"empresa\": \"GASOLINERA DEMO E16010 SA DE CV\",\"periodo\": {\"fechaFin\": \"2026-11-02T06:00:00\", \"fechaInicio\": \"2026-11-01T02:00:00\"}, \"estacion\": \"DEMO\", \"productos\": {\"detalle\": [],\"totales\": {\"total\": 0.0, \"unidades\": 0}}, \"combustibles\":{\"detalle\": [{\"iva\": 62859.72, \"ieps\": 11768.08, \"total\": 467501.02,\"jarreo\": 0.0, \"litros\": 19902.05, \"precio\": 23.49, \"producto\":\"COMBUSTIBLE MAGNA\", \"subtotal\": 392873.22, \"tipopago\": \"CONTADO\",\"consignacion\": 0.0}], \"totales\": {\"iva\": 62859.72, \"ieps\": 11768.08,\"total\": 467501.02, \"jarreo\": 0.0, \"litros\": 19902.05, \"subtotal\":392873.22, \"consignacion\": 0.0}}, \"tipoDocumento\": \"CORTE_GENERAL\",\"codigoEstacion\": \"0190\", \"numeroEstacion\": \"E99999\",\"fechaGeneracion\": \"2026-11-26T13:10:00\", \"resumenFinanciero\":{\"vales\": 0.0, \"gastos\": 0.0, \"ventas\": 467501.02, \"credito\": 0.0,\"tarjetas\": 200000.0, \"depositos\": 267501.02, \"servicios\": 0.0,\"valesPropios\": 0.0}}",
+            "created_at": "2026-11-30 12:30:00",
+            "updated_at": "2026-11-30 12:30:02"
+        }
+    ]
+}
