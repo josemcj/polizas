@@ -92,5 +92,14 @@
         "borderStyle": "solid"
       }
     ]
+  },
+  "git.autorefresh": true,
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/.vite/**": true,
+    "**/coverage/**": true,
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true
   }
 }

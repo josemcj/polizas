@@ -4,8 +4,7 @@ const { downloadFile, loading, error } = useDownloadFile()
 
 definePage({
   meta: {
-    action: 'read',
-    subject: 'AclDemo',
+    public: true,
   },
 })
 

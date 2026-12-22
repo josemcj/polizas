@@ -363,6 +363,10 @@
     "whenever": true,
     "excelValidator": true,
     "useDownloadFile": true,
-    "handleHttpError": true
+    "handleHttpError": true,
+    "entryCsv": true,
+    "toEntry": true,
+    "formatCurrency": true,
+    "useJournalEntries": true
   }
 }

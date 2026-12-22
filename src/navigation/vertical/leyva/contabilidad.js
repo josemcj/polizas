@@ -4,12 +4,14 @@ export default [
     icon: { icon: 'tabler-businessplan' },
     children: [
       {
-        title: 'Agregar Poliza',
-        to: 'accounting-create',
+        title: 'Polizas',
+        public: true,
+        to: 'accounting-journal-entries',
       },
       {
-        title: 'Polizas',
-        to: 'accounting-journal-entries',
+        title: 'Agregar Poliza',
+        public: true,
+        to: 'accounting-create',
       },
     ],
   },
