@@ -7,12 +7,25 @@ const entries = ref(initial.webhook_sales_report.map(toEntry))
 export function useJournalEntries() {
   const downloaded = ref(false)
 
-  function download(row) {
-    const file = new Blob(['\uFEFF', entryCsv(row)], { type: 'text/csv;charset=utf-8' })
+  function download(row, format = 'CSV') {
+    let file
+    if (format === 'JSON') {
+      const { id, payload, movements, cargo, abono, difference } = row
+      const data = { id, payload, movements, cargo, abono, difference }
+
+      file = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' })
+    }
+    else if (format === 'CSV') {
+      file = new Blob(['\uFEFF', entryCsv(row)], { type: 'text/csv;charset=utf-8' })
+    }
+    else {
+      return
+    }
+
     const link = document.createElement('a')
 
     link.href = URL.createObjectURL(file)
-    link.download = `poliza-${row.station_number}-${row.date_report}.csv`
+    link.download = `poliza-${row.station_number}-${row.date_report}.${format.toLowerCase()}`
     link.click()
     setTimeout(() => URL.revokeObjectURL(link.href), 1000)
     downloaded.value = true

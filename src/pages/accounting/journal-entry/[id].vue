@@ -7,6 +7,7 @@ definePage({ meta: { public: true, navActiveLink: 'accounting-journal-entries' }
 
 const route = useRoute()
 const { entries, download, downloaded } = useJournalEntries()
+const downloadFormat = ref('PDF')
 const entry = computed(() => entries.value.find(row => String(row.id) === route.params.id))
 const payload = computed(() => entry.value?.payload)
 const difference = computed(() => Math.round((entry.value.abono - entry.value.cargo) * 100) / 100)
@@ -21,9 +22,34 @@ const formatDate = value => dateTime.format(new Date(value))
       <VBtn variant="text" prepend-icon="tabler-arrow-left" :to="{ name: 'accounting-journal-entries' }">
         Atrás
       </VBtn>
-      <VBtn v-if="payload" prepend-icon="tabler-download" @click="download(entry)">
-        Descargar CSV
-      </VBtn>
+      <div v-if="payload" class="text-end">
+        <VBtnGroup divided color="primary">
+          <VBtn
+            prepend-icon="tabler-download"
+            :disabled="downloadFormat === 'PDF'"
+            @click="download(entry, downloadFormat)"
+          >
+            Descargar {{ downloadFormat }}
+          </VBtn>
+          <VMenu location="bottom end">
+            <template #activator="{ props }">
+              <VBtn v-bind="props" icon="tabler-chevron-down" aria-label="Elegir formato de descarga" />
+            </template>
+            <VList density="compact">
+              <VListItem
+                v-for="format in ['PDF', 'JSON', 'CSV']"
+                :key="format"
+                :active="downloadFormat === format"
+                :title="format"
+                @click="downloadFormat = format"
+              />
+            </VList>
+          </VMenu>
+        </VBtnGroup>
+        <div v-if="downloadFormat === 'PDF'" class="text-caption mt-1">
+          PDF aún no disponible. Elige JSON o CSV.
+        </div>
+      </div>
     </div>
 
     <VAlert v-if="!payload" type="error" variant="tonal">
