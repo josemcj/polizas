@@ -1,5 +1,5 @@
 import initial from '@/data/initialData.json'
-import { entryCsv, toEntry } from '@/utils/journalEntries'
+import { entryCsv, toEntry } from '@/utils/journalEntries/journalEntries'
 import { ref } from 'vue'
 
 const entries = ref(initial.webhook_sales_report.map(toEntry))
@@ -21,7 +21,7 @@ export function useJournalEntries() {
       downloaded.value = false
       downloadError.value = false
       try {
-        const { entryPdf } = await import('@/utils/journalEntryPdf')
+        const { entryPdf } = await import('@/utils/journalEntries/journalEntryPdf')
         file = entryPdf(row)
       }
       catch {

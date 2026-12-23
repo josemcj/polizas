@@ -1,6 +1,6 @@
 <script setup>
 import { useJournalImport } from '@/composables/journalEntries/useJournalImport';
-import { formatCurrency } from '@/utils/journalEntries';
+import { formatCurrency } from '@/utils/journalEntries/journalEntries';
 
 const props = defineProps({
   entries: { type: Array, required: true }
