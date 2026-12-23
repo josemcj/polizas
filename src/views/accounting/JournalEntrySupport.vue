@@ -1,5 +1,5 @@
 <script setup>
-import { formatCurrency } from '@/utils/journalEntries';
+import { formatCurrency } from '@/utils/journalEntries/journalEntries';
 
 const props = defineProps({ payload: { type: Object, required: true } })
 const payment = ref(null)

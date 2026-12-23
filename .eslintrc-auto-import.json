@@ -368,6 +368,7 @@
     "toEntry": true,
     "formatCurrency": true,
     "useJournalEntries": true,
-    "validateJournalImport": true
+    "validateJournalImport": true,
+    "entryPdf": true
   }
 }

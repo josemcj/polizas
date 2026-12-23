@@ -1,4 +1,4 @@
-import { toEntry } from '@/utils/journalEntries'
+import { toEntry } from '@/utils/journalEntries/journalEntries'
 import { ref, toValue, watch } from 'vue'
 
 const isText = value => typeof value === 'string' && value.trim().length > 0

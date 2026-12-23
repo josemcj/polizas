@@ -1,17 +1,20 @@
 <script setup>
 import { useJournalEntries } from '@/composables/journalEntries/useJournalEntries'
-import { formatCurrency } from '@/utils/journalEntries'
+import { formatCurrency } from '@/utils/journalEntries/journalEntries'
+import JournalEntryDownload from '@/views/accounting/JournalEntryDownload.vue'
 import JournalEntrySupport from '@/views/accounting/JournalEntrySupport.vue'
 
 definePage({ meta: { public: true, navActiveLink: 'accounting-journal-entries' } })
 
 const route = useRoute()
-const { entries, download, downloaded } = useJournalEntries()
+const { entries } = useJournalEntries()
+
 const entry = computed(() => entries.value.find(row => String(row.id) === route.params.id))
 const payload = computed(() => entry.value?.payload)
 const difference = computed(() => Math.round((entry.value.abono - entry.value.cargo) * 100) / 100)
 const unbalanced = computed(() => Boolean(entry.value.difference || difference.value))
 const dateTime = new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium', timeStyle: 'short' })
+
 const formatDate = value => dateTime.format(new Date(value))
 </script>
 
@@ -21,9 +24,7 @@ const formatDate = value => dateTime.format(new Date(value))
       <VBtn variant="text" prepend-icon="tabler-arrow-left" :to="{ name: 'accounting-journal-entries' }">
         Atrás
       </VBtn>
-      <VBtn v-if="payload" prepend-icon="tabler-download" @click="download(entry)">
-        Descargar CSV
-      </VBtn>
+      <JournalEntryDownload v-if="payload" :entry="entry" />
     </div>
 
     <VAlert v-if="!payload" type="error" variant="tonal">
@@ -109,7 +110,6 @@ const formatDate = value => dateTime.format(new Date(value))
 
       <JournalEntrySupport :key="entry.id" :payload="payload" />
     </template>
-    <VSnackbar v-model="downloaded">Descarga de póliza iniciada.</VSnackbar>
   </div>
 </template>
 
