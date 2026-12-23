@@ -1,11 +1,12 @@
 <script setup>
 import { useJournalEntries } from "@/composables/journalEntries/useJournalEntries"
 import { formatCurrency } from "@/utils/journalEntries"
+import JournalEntryDownload from "@/views/accounting/JournalEntryDownload.vue"
 import JournalImportDialog from "@/views/accounting/JournalImportDialog.vue"
 
 definePage({ meta: { public: true } })
 
-const { entries, download, downloaded } = useJournalEntries()
+const { entries } = useJournalEntries()
 
 const tableColumns = [
   'ID',
@@ -146,7 +147,7 @@ const filtered = computed(() => {
             {{ row.updated }}
           </td>
           <td data-label="Acciones">
-            <div class="d-flex">
+            <div class="d-flex align-center">
               <VBtn
                 variant="text"
                 :disabled="!!row.error"
@@ -162,14 +163,7 @@ const filtered = computed(() => {
               >
                 Ver
               </VBtn>
-              <VBtn
-                icon="tabler-download"
-                variant="text"
-                title="Descargar CSV"
-                :aria-label="'Descargar póliza ' + row.id"
-                :disabled="!!row.error"
-                @click="download(row)"
-              />
+              <JournalEntryDownload :entry="row" compact />
             </div>
           </td>
         </tr>
@@ -199,9 +193,6 @@ const filtered = computed(() => {
     @update:model-value="confirmation = ''"
   >
     {{ confirmation }}
-  </VSnackbar>
-  <VSnackbar v-model="downloaded">
-    Descarga de póliza iniciada.
   </VSnackbar>
 </template>
 
