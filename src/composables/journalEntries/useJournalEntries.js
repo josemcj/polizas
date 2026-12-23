@@ -7,9 +7,32 @@ const entries = ref(initial.webhook_sales_report.map(toEntry))
 export function useJournalEntries() {
   const downloaded = ref(false)
 
-  function download(row, format = 'CSV') {
+  const generating = ref(false)
+  const downloadError = ref(false)
+
+  async function download(row, format = 'CSV') {
     let file
-    if (format === 'JSON') {
+
+    if (format === 'PDF') {
+      if (generating.value)
+        return
+
+      generating.value = true
+      downloaded.value = false
+      downloadError.value = false
+      try {
+        const { entryPdf } = await import('@/utils/journalEntryPdf')
+        file = entryPdf(row)
+      }
+      catch {
+        downloadError.value = true
+        return
+      }
+      finally {
+        generating.value = false
+      }
+    }
+    else if (format === 'JSON') {
       const { id, payload, movements, cargo, abono, difference } = row
       const data = { id, payload, movements, cargo, abono, difference }
 
@@ -31,5 +54,5 @@ export function useJournalEntries() {
     downloaded.value = true
   }
 
-  return { entries, download, downloaded }
+  return { entries, download, downloaded, generating, downloadError }
 }

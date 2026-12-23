@@ -6,13 +6,15 @@ import JournalEntrySupport from '@/views/accounting/JournalEntrySupport.vue'
 definePage({ meta: { public: true, navActiveLink: 'accounting-journal-entries' } })
 
 const route = useRoute()
-const { entries, download, downloaded } = useJournalEntries()
+const { entries, download, downloaded, generating, downloadError } = useJournalEntries()
+
 const downloadFormat = ref('PDF')
 const entry = computed(() => entries.value.find(row => String(row.id) === route.params.id))
 const payload = computed(() => entry.value?.payload)
 const difference = computed(() => Math.round((entry.value.abono - entry.value.cargo) * 100) / 100)
 const unbalanced = computed(() => Boolean(entry.value.difference || difference.value))
 const dateTime = new Intl.DateTimeFormat('es-MX', { dateStyle: 'medium', timeStyle: 'short' })
+
 const formatDate = value => dateTime.format(new Date(value))
 </script>
 
@@ -26,14 +28,14 @@ const formatDate = value => dateTime.format(new Date(value))
         <VBtnGroup divided color="primary">
           <VBtn
             prepend-icon="tabler-download"
-            :disabled="downloadFormat === 'PDF'"
+            :loading="generating"
             @click="download(entry, downloadFormat)"
           >
             Descargar {{ downloadFormat }}
           </VBtn>
           <VMenu location="bottom end">
             <template #activator="{ props }">
-              <VBtn v-bind="props" icon="tabler-chevron-down" aria-label="Elegir formato de descarga" />
+              <VBtn v-bind="props" :disabled="generating" icon="tabler-chevron-down" aria-label="Elegir formato de descarga" />
             </template>
             <VList density="compact">
               <VListItem
@@ -46,9 +48,6 @@ const formatDate = value => dateTime.format(new Date(value))
             </VList>
           </VMenu>
         </VBtnGroup>
-        <div v-if="downloadFormat === 'PDF'" class="text-caption mt-1">
-          PDF aún no disponible. Elige JSON o CSV.
-        </div>
       </div>
     </div>
 
@@ -135,6 +134,7 @@ const formatDate = value => dateTime.format(new Date(value))
 
       <JournalEntrySupport :key="entry.id" :payload="payload" />
     </template>
+    <VSnackbar v-model="downloadError" color="error">No se pudo generar el PDF. Inténtalo de nuevo.</VSnackbar>
     <VSnackbar v-model="downloaded">Descarga de póliza iniciada.</VSnackbar>
   </div>
 </template>

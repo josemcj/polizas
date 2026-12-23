@@ -48,6 +48,7 @@ declare global {
   const effectScope: typeof import('vue')['effectScope']
   const emailValidator: typeof import('./src/@core/utils/validators.js')['emailValidator']
   const entryCsv: typeof import('./src/utils/journalEntries.js')['entryCsv']
+  const entryPdf: typeof import('./src/utils/journalEntryPdf.js')['entryPdf']
   const excelValidator: typeof import('./src/@core/utils/validators.js')['excelValidator']
   const extendRef: typeof import('@vueuse/core')['extendRef']
   const formatCurrency: typeof import('./src/utils/journalEntries.js')['formatCurrency']
@@ -417,6 +418,7 @@ declare module 'vue' {
     readonly effectScope: UnwrapRef<typeof import('vue')['effectScope']>
     readonly emailValidator: UnwrapRef<typeof import('./src/@core/utils/validators.js')['emailValidator']>
     readonly entryCsv: UnwrapRef<typeof import('./src/utils/journalEntries.js')['entryCsv']>
+    readonly entryPdf: UnwrapRef<typeof import('./src/utils/journalEntryPdf.js')['entryPdf']>
     readonly excelValidator: UnwrapRef<typeof import('./src/@core/utils/validators.js')['excelValidator']>
     readonly extendRef: UnwrapRef<typeof import('@vueuse/core')['extendRef']>
     readonly formatCurrency: UnwrapRef<typeof import('./src/utils/journalEntries.js')['formatCurrency']>
