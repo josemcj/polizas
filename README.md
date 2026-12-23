@@ -2,7 +2,9 @@
 
 Aplicación para visualizar pólizas en una tabla, ver los detalles de una póliza y subir pólizas mediante un archivo JSON.
 
-## Instalación del proyecto
+🔗 La aplicación ha sido desplegada en Netlify y se encuentra disponible en el siguiente enlace: [Ver aplicación en funcionamiento](https://polizas-app.netlify.app)
+
+## ⚙️ Instalación del proyecto
 
 Clona el repositorio y entra al directorio del proyecto:
 
@@ -28,7 +30,7 @@ npm run dev
 npm run build
 ```
 
-## Decisiones técnicas y librerías usadas
+## 💻 Decisiones técnicas y librerías usadas
 
 El proyecto se desarrolló sobre la plantilla proporcionada, respetando su estructura y aprovechando las herramientas que ya tenía configuradas.
 
@@ -55,7 +57,7 @@ En cuanto a manjero de estado , se utilizó un composable llamado `useJournalEnt
 
 Esta implementación permite agregar pólizas y mantenerlas disponibles durante la navegación sin modificar los archivos JSON originales.
 
-## Validaciones implementadas y tolerancia de redondeo
+## ✅ Validaciones implementadas y tolerancia de redondeo
 
 ### Validaciones
 
@@ -83,7 +85,7 @@ La tolerancia está definidia en el composable de importación:
 const tolerance = 0.02
 ```
 
-## Formato de descarga elegido
+## ⬇️ Formato de descarga elegido
 
 Se decidió ofrecer al usuario la posibilidad de descargar las pólizas en tres formatos diferentes, dependiendo de sus necesidades.
 
@@ -95,7 +97,7 @@ Para facilitar la experiencia de usuario, se implementó un botón de descarga q
 
 La generación de los archivos se realiza directamente desde el navegador, sin necesidad de realizar peticiones a un servidor.
 
-## Mejoras con el tiempo
+## 🛠️ Mejoras con el tiempo
 
 Una mejor que es perfectamente aplicable cuando se trata de una aplicación con miles de registros es la implementación de filtros avanzados y paginación en la tabla principal (donde lista las pólizas) para facilitar la consulta de datos.
 
