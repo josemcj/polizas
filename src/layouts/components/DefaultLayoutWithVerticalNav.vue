@@ -31,9 +31,9 @@ import { VerticalNavLayout } from '@layouts'
 
         <NavbarThemeSwitcher />
 
-        <NavBarNotifications class="me-1" />
-        
-        <UserProfile />
+        <!-- <NavBarNotifications class="me-1" />
+
+        <UserProfile /> -->
       </div>
     </template>
 
