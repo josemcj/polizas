@@ -417,7 +417,6 @@ declare module 'vue' {
     readonly eagerComputed: UnwrapRef<typeof import('@vueuse/core')['eagerComputed']>
     readonly effectScope: UnwrapRef<typeof import('vue')['effectScope']>
     readonly emailValidator: UnwrapRef<typeof import('./src/@core/utils/validators.js')['emailValidator']>
-    readonly entryPdf: UnwrapRef<typeof import('./src/utils/journalEntryPdf.js')['entryPdf']>
     readonly excelValidator: UnwrapRef<typeof import('./src/@core/utils/validators.js')['excelValidator']>
     readonly extendRef: UnwrapRef<typeof import('@vueuse/core')['extendRef']>
     readonly formatDate: UnwrapRef<typeof import('./src/@core/utils/formatters.js')['formatDate']>
